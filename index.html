@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sceneCanvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <main class="app-shell">
+    <p id="modeBadge" class="mode-badge">Mode: Checking...</p>
+    <p id="debugStatus" class="debug-status">Internet: - | Preference: - | 3D: -</p>
+    <div class="mode-controls">
+      <label for="modeSelect">Mode Control</label>
+      <select id="modeSelect" aria-label="Mode control">
+        <option value="auto">Auto</option>
+        <option value="force-online">Force Online</option>
+        <option value="force-offline">Force Offline</option>
+      </select>
+    </div>
+
+    <section class="card card-registration active" id="registrationCard">
+      <h1>Quiz Registration</h1>
+      <p class="subtitle">Enter your details to begin the 3D quiz experience.</p>
+
+      <form id="registrationForm">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Your name" required />
+
+        <label for="rollNo">Roll No</label>
+        <input id="rollNo" type="text" placeholder="Your roll number" required />
+
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty" required>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Start Quiz</button>
+      </form>
+    </section>
+
+    <section class="card card-quiz" id="quizCard">
+      <div class="quiz-top">
+        <p id="userTag"></p>
+        <p id="progressText"></p>
+      </div>
+
+      <h2 id="questionText"></h2>
+      <div id="optionsContainer" class="options"></div>
+      <p id="feedbackText" class="feedback"></p>
+
+      <button id="nextBtn" class="btn btn-primary" disabled>Next</button>
+    </section>
+
+    <section class="card card-result" id="resultCard">
+      <h2>Result</h2>
+      <div class="result-lines">
+        <p><strong>Name:</strong> <span id="resultName"></span></p>
+        <p><strong>Roll No:</strong> <span id="resultRoll"></span></p>
+        <p><strong>Difficulty:</strong> <span id="resultDifficulty"></span></p>
+        <p><strong>Score:</strong> <span id="resultScore"></span></p>
+      </div>
+      <p id="resultMessage" class="result-message"></p>
+
+      <h3 class="scoreboard-title">Scoreboard</h3>
+      <div class="scoreboard-wrap">
+        <table class="scoreboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Roll No</th>
+              <th>Mode</th>
+              <th>Score</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboardBody"></tbody>
+        </table>
+      </div>
+      <button id="clearScoreboardBtn" class="btn btn-secondary">Clear Scoreboard</button>
+      <button id="restartBtn" class="btn btn-secondary">Play Again</button>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/three@0.161.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
